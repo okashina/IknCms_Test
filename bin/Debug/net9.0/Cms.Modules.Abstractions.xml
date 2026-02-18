@@ -1,0 +1,396 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Cms.Modules.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="T:Cms.Module.Abstractions.Data.CmsDbContext">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Cms.Module.Abstractions.Data.CmsDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Cms.Module.Abstractions.Data.CmsDbContext"/> class using the specified database context options.
+            </summary>
+            <remarks>This constructor is typically used by dependency injection or when configuring the database
+            context explicitly. Ensure that the provided <paramref name="options"/> are properly configured for the desired
+            database provider and settings.</remarks>
+            <param name="options">The options to configure the database context. This parameter cannot be null.</param>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.IAppModule">
+            <summary>
+            Defines the contract for an application module, which encapsulates functionality such as  database context
+            descriptors, metadata, service configuration, and endpoint mapping.
+            </summary>
+            <remarks>Implementations of this interface represent modular components of an application. Each module 
+            provides its own metadata, database context descriptors, and the ability to configure services  and map endpoints.
+            Modules are designed to integrate seamlessly into the application's  dependency injection and routing
+            systems.</remarks>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IAppModule.Id">
+            <summary>
+            Gets the unique identifier for the entity.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IAppModule.GetDbContextDescriptors">
+            <summary>
+            Retrieves a collection of descriptors for the database contexts associated with the module.
+            </summary>
+            <returns>An <see cref="T:System.Collections.Generic.IEnumerable`1"/> of <see cref="T:Cms.Modules.Abstractions.ModuleDbContextDescriptor"/> objects,  each representing metadata
+            about a database context.</returns>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IAppModule.Metadata">
+            <summary>
+            Gets the metadata associated with the module.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IAppModule.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Cms.Modules.Abstractions.IModuleHost)">
+            <summary>
+            Configures the application's services and registers dependencies with the provided service collection.
+            </summary>
+            <param name="services">The collection of service descriptors to which application services are added.</param>
+            <param name="host">The module host that provides context or functionality for module-specific configuration.</param>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IAppModule.MapEndpoints(Cms.Modules.Abstractions.IModuleEndpointRouteBuilder,Cms.Modules.Abstractions.IModuleHost)">
+            <summary>
+            Maps the endpoints for the specified module to the application's routing system.
+            </summary>
+            <remarks>This method integrates the module's endpoints into the application's routing pipeline. 
+            Ensure that both <paramref name="app"/> and <paramref name="host"/> are properly initialized before calling this
+            method.</remarks>
+            <param name="app">The <see cref="T:Cms.Modules.Abstractions.IModuleEndpointRouteBuilder"/> used to define and configure the module's endpoints.</param>
+            <param name="host">The <see cref="T:Cms.Modules.Abstractions.IModuleHost"/> representing the host environment for the module.</param>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleSimpleMetadata">
+            <summary>
+            Represents metadata information about a module, including its name, version, and enabled state.
+            </summary>
+            <param name="Name">The name of the module. This value cannot be null or empty.</param>
+            <param name="Version">The version of the module, typically in semantic versioning format (e.g., "1.0.0").</param>
+            <param name="IsEnabled">Indicates whether the module is enabled. The default value is <see langword="true"/>.</param>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleSimpleMetadata.#ctor(System.String,System.String,System.Boolean)">
+            <summary>
+            Represents metadata information about a module, including its name, version, and enabled state.
+            </summary>
+            <param name="Name">The name of the module. This value cannot be null or empty.</param>
+            <param name="Version">The version of the module, typically in semantic versioning format (e.g., "1.0.0").</param>
+            <param name="IsEnabled">Indicates whether the module is enabled. The default value is <see langword="true"/>.</param>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleSimpleMetadata.Name">
+            <summary>The name of the module. This value cannot be null or empty.</summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleSimpleMetadata.Version">
+            <summary>The version of the module, typically in semantic versioning format (e.g., "1.0.0").</summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleSimpleMetadata.IsEnabled">
+            <summary>Indicates whether the module is enabled. The default value is <see langword="true"/>.</summary>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ICmsModule">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ICmsModule.Id">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.IModule">
+            <summary>
+            Represents a CMS module that can register services and endpoints.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModule.Id">
+            <summary>
+            Gets the unique identifier of the module.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModule.Name">
+            <summary>
+            Gets the display name of the module.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModule.Version">
+            <summary>
+            Gets the version of the module.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModule.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Cms.Modules.Abstractions.IModuleHost)">
+            <summary>
+            Configures services for the module.
+            </summary>
+            <param name="services">The service collection to add services to.</param>
+            <param name="host">The module host environment.</param>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModule.MapEndpoints(Cms.Modules.Abstractions.IModuleEndpointRouteBuilder)">
+            <summary>
+            Maps endpoints for the module.
+            </summary>
+            <param name="routes">The endpoint route builder.</param>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.IModuleEndpointRouteBuilder">
+            <summary>
+            Provides methods to map HTTP endpoints for a module.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleEndpointRouteBuilder.MapGet(System.String,System.Delegate)">
+            <summary>
+            Maps a GET endpoint to the specified pattern and handler.
+            </summary>
+            <param name="pattern">The route pattern.</param>
+            <param name="handler">The delegate handler.</param>
+            <returns>An endpoint convention builder for further configuration.</returns>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleEndpointRouteBuilder.MapPost(System.String,System.Delegate)">
+            <summary>
+            Maps a POST endpoint to the specified pattern and handler.
+            </summary>
+            <param name="pattern">The route pattern.</param>
+            <param name="handler">The delegate handler.</param>
+            <returns>An endpoint convention builder for further configuration.</returns>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleEndpointRouteBuilder.MapGroup(System.String)">
+            <summary>
+            Maps a group of endpoints under the specified pattern.
+            </summary>
+            <param name="pattern"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.IModuleHost">
+            <summary>
+            Represents the host environment for CMS modules, providing access to shared services and feature hooks.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModuleHost.CmsVersion">
+            <summary>
+            Gets the current CMS version.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModuleHost.Configuration">
+            <summary>
+            Gets the shared configuration for the CMS.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleHost.CreateLogger(System.String)">
+            <summary>
+            Creates a logger for the specified category.
+            </summary>
+            <param name="category">The category name for messages produced by the logger.</param>
+            <returns>An <see cref="T:Microsoft.Extensions.Logging.ILogger"/> instance.</returns>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleHost.RegisterBackgroundTask(System.String,System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task})">
+            <summary>
+            Registers a background task to be executed by the CMS host.
+            </summary>
+            <param name="name">The name of the background task.</param>
+            <param name="task">A function representing the background task.</param>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleHost.HasFeature(System.String)">
+            <summary>
+            Determines whether the specified feature is available in the CMS host.
+            </summary>
+            <param name="featureName">The name of the feature to check.</param>
+            <returns><c>true</c> if the feature is available; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.IModuleInstaller">
+            <summary>
+            Defines the contract for installing a module identified by a unique key.
+            </summary>
+            <remarks>This interface provides a mechanism to install modules asynchronously.  Implementations of this
+            interface should ensure that the installation process  is thread-safe and respects the provided cancellation
+            token.</remarks>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.IModuleInstaller.ModuleKey">
+            <summary>
+            Gets the unique key that identifies the module.
+            </summary>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.IModuleInstaller.InstallAsync(System.Threading.CancellationToken)">
+            <summary>
+            
+            </summary>
+            <param name="ct"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleBackendMetadata">
+            <summary>
+            Represents metadata for a module's backend, including assembly and entry point information.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleBackendMetadata.AssemblyName">
+            <summary>
+            DLL file name containing the module entry point.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleBackendMetadata.EntryType">
+            <summary>
+            Optional fully-qualified type name of the IModule implementation.
+            If null, CMS will scan the assembly.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleBackendMetadata.Required">
+            <summary>
+            Indicates whether the backend is required for this module.
+            </summary>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleDbContextDescriptor">
+            <summary>
+            
+            </summary>
+            <param name="ContextType"></param>
+            <param name="ConnectionStringName"></param>
+            <param name="Schema"></param>
+            <param name="MigrationAssembly"></param>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleDbContextDescriptor.#ctor(System.Type,System.String,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ContextType"></param>
+            <param name="ConnectionStringName"></param>
+            <param name="Schema"></param>
+            <param name="MigrationAssembly"></param>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleDbContextDescriptor.ContextType">
+            <summary></summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleDbContextDescriptor.ConnectionStringName">
+            <summary></summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleDbContextDescriptor.Schema">
+            <summary></summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleDbContextDescriptor.MigrationAssembly">
+            <summary></summary>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleEndpointRouteBuilder">
+            <inheritdoc/>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleEndpointRouteBuilder.#ctor(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleEndpointRouteBuilder.MapGet(System.String,System.Delegate)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleEndpointRouteBuilder.MapPost(System.String,System.Delegate)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Cms.Modules.Abstractions.ModuleEndpointRouteBuilder.MapGroup(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleFrontendMetadata">
+            <summary>
+            Represents metadata for a module's frontend, including asset directory, entry script, and requirement status.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleFrontendMetadata.DistPath">
+            <summary>
+            Directory containing the built frontend assets (Vite dist).
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleFrontendMetadata.EntryScript">
+            <summary>
+            Entry JavaScript file exposed by the module.
+            Example: "assets/main.js"
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleFrontendMetadata.Required">
+            <summary>
+            Whether the frontend is required for this module.
+            </summary>
+        </member>
+        <member name="T:Cms.Modules.Abstractions.ModuleMetadata">
+            <summary>
+            Represents metadata for a module, including its identity, versioning, and capabilities.
+            </summary>
+            <remarks>This class provides detailed information about a module, such as its unique identifier,  version,
+            publisher, and compatibility with specific CMS versions. It also includes  optional metadata for backend and
+            frontend components, as well as the module's declared  capabilities.  Use this type to describe and manage modules
+            in a CMS or plugin-based architecture.</remarks>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Id">
+            <summary>
+            Globally unique module identifier.
+            Example: com.yourorg.audit
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Name">
+            <summary>
+            Human-friendly module name.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Version">
+            <summary>
+            Module version.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Publisher">
+            <summary>
+            Organization or individual that published the module.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Description">
+            <summary>
+            Optional description shown in CMS UI.
+            </summary>
+        </member>
+        <member name="P:Cms.Modules.Abstractions.ModuleMetadata.Capabilities">
+            <summary>
+            Capabilities declared by the module.
+            Example: "api", "ui", "background-jobs"
+            </summary>
+        </member>
+        <member name="T:DefaultModuleHost">
+            <summary>
+            <inheritdoc/>
+            </summary>
+        </member>
+        <member name="M:DefaultModuleHost.#ctor(Microsoft.Extensions.Configuration.IConfiguration,Microsoft.AspNetCore.Hosting.IWebHostEnvironment,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="configuration"></param>
+            <param name="environment"></param>
+            <param name="cmsVersion"></param>
+        </member>
+        <member name="P:DefaultModuleHost.CmsVersion">
+            <inheritdoc/>
+        </member>
+        <member name="P:DefaultModuleHost.Configuration">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:DefaultModuleHost.Environment">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:DefaultModuleHost.ContentRootPath">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:DefaultModuleHost.ModulesPath">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:DefaultModuleHost.IsDevelopment">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:DefaultModuleHost.CreateLogger(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:DefaultModuleHost.RegisterBackgroundTask(System.String,System.Func{System.Threading.CancellationToken,System.Threading.Tasks.Task})">
+            <inheritdoc/>
+        </member>
+        <member name="M:DefaultModuleHost.HasFeature(System.String)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>
