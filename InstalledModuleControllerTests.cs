@@ -1,22 +1,14 @@
-﻿using IKNCMS.Controllers;
-using IKNCMS.Models;
-using IKNCMS.Services;
-using IKNCMS.Services.Interfaces;
-using IKNCMS.Utils;
-using IKNCMS.Utils.Interfaces;
-using k8s.Models;
+﻿using IKNCMS.Application.Interfaces;
+using IKNCMS.Application.Models;
+using IKNCMS.Infrastructure.Services;
+using IKNCMS.Web.Controllers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using SharpCompress.Archives.SevenZip;
-using System;
-using System.Collections.Generic;
 using System.IO.Compression;
 using System.Net;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace IKNCMS_TEST;
 

@@ -13,7 +13,6 @@ C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\appsettings.
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\appsettings.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\HtmlEditorModule_1.0.0\appsettings.development.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\NavigationBarModule_1.0.0\appsettings.development.json
-C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS.staticwebassets.runtime.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS.staticwebassets.endpoints.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS.exe
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\testhost.exe
@@ -24,6 +23,8 @@ C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\Html
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\NavigationBarModule_1.0.0\appsettings.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\HtmlEditorModule_1.0.0\HtmlEditorModule.1.0.0.Module.dll
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\Modules\NavigationBarModule_1.0.0\NavigationBarModule.1.0.0.Module.dll
+C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\TestFiles\TestModule_1.0.0.7z
+C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\TestFiles\TestModule_1.0.0.zip
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS_TEST.deps.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS_TEST.runtimeconfig.json
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\IKNCMS_TEST.dll
@@ -289,5 +290,3 @@ C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\obj\Debug\net9.0\refint\IKNCM
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\obj\Debug\net9.0\IKNCMS_TEST.pdb
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\obj\Debug\net9.0\IKNCMS_TEST.genruntimeconfig.cache
 C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\obj\Debug\net9.0\ref\IKNCMS_TEST.dll
-C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\TestFiles\TestModule_1.0.0.7z
-C:\Users\Eddie\source\repos\IKNCMS_git\IKNCMS_TEST\bin\Debug\net9.0\TestFiles\TestModule_1.0.0.zip

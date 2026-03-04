@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IKNCMS_TEST")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bddf1b625abb8a1ada9beb7301e25b1241f6ca9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ebe91b5ba2469ff588dc78bc2754a031c81a9360")]
 [assembly: System.Reflection.AssemblyProductAttribute("IKNCMS_TEST")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IKNCMS_TEST")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
